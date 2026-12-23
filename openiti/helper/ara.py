@@ -271,9 +271,12 @@ def denormalize(text):
         >>> denormalize("هوية")
         'هوي[هة]'
         >>> denormalize("مقرئ")
-        'مقر(?:[ؤئ]|[وي]ء)'
+        'مقر(?:[ؤئء]|[وي]ء)'
         >>> denormalize("فيء")
-        'في(?:[ؤئ]|[وي]ء)'
+        'في(?:[ؤئء]|[وي]ء)'
+        >>> pattern = re.compile(denormalize("ماءة"))
+        >>> [word for word in ("ماءة", "مائة", "ماة") if pattern.fullmatch(word)]
+        ['ماءة', 'مائة']
     """
     alifs = '[إأٱآا]'
     alif_maqsura = '[يى]\\b'
@@ -281,7 +284,7 @@ def denormalize(text):
     ta_marbuta = '[هة]\\b'
     ta_marbuta_reg = '[هة]'
     hamzas = '[ؤئء]'
-    hamzas_reg = '(?:{}|{}ء)'.format('[ؤئ]', '[وي]')
+    hamzas_reg = '(?:{}|{}ء)'.format(hamzas, '[وي]')
     # Applying deNormalization
     text = re.sub(alifs, alifs, text)
     text = re.sub(alif_maqsura, alif_maqsura_reg, text)
